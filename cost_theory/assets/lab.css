@@ -326,3 +326,47 @@ details.code dd{margin:0;align-self:center}
 @media (max-width:620px){.svgwrap svg{min-width:560px}.svgwrap::after{content:'← 그림을 옆으로 밀어 보세요 →';display:block;text-align:center;font-size:12px;color:var(--muted);margin-top:4px}}
 .readbox{margin:14px 0;padding:12px 16px;border:1px dashed var(--info);border-radius:8px;background:var(--info-soft)}
 .readbox ol{margin:6px 0 0;padding-left:20px}
+/* ── 표지 써머리 노트 (그림 위 오른쪽, 좁은 화면에서는 그림 아래) ── */
+.cover{display:grid;grid-template-columns:54% 46%;aspect-ratio:auto;min-height:600px}
+.cover .ctext{position:relative;grid-column:2;right:auto;top:auto;width:auto;margin:22px 22px 22px 0;align-self:center;z-index:2}
+.cover.has-img .ctext{right:auto;width:auto;background:none;padding:0}
+.cover .badge{z-index:3}
+.cover .cchars{z-index:2}
+.snote{margin-top:10px;background:#fff;border:1px solid #e6c9d6;border-radius:10px;box-shadow:0 2px 0 #f3e3ea;
+  background-image:repeating-linear-gradient(#fff 0 27px,#e8eef6 27px 28px);padding:12px 16px 10px 30px;position:relative}
+.snote::before{content:'';position:absolute;left:18px;top:0;bottom:0;border-left:2px solid #f2b8c6}
+.snote .sh{display:inline-block;font-weight:700;color:#7a1f45;background:#fde6ee;border:1px solid #f2b8c6;border-radius:8px;padding:1px 10px;font-size:15px}
+.snote ul{margin:6px 0 4px;padding-left:18px;font-size:14px;line-height:28px}
+.snote li::marker{color:#c9302c}
+.snote .sg{margin:2px 0 4px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:4px}
+.snote .sk{font-size:13px;color:#13733a;font-weight:700;border-top:2px solid #a9d8b8;padding-top:4px;line-height:1.5}
+@media (max-width:860px){.cover{grid-template-columns:1fr;min-height:0}.cover .ctext{grid-column:1;margin:0;padding:16px 16px 18px;background:#fff}
+ .cover:not(.has-img){padding-top:300px}.cover:not(.has-img) canvas.bgpx{height:300px}.cover:not(.has-img) .cchars{top:150px;bottom:auto;width:70%}
+ .cover.has-img .cimg{position:static;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:left center}}
+/* ── 4컷 만화 · 쉬어 가기 ── */
+.comic{margin:6px 0 22px;border:2px solid var(--text);border-radius:12px;padding:14px;background:#fff}
+.comic .ch{display:flex;gap:10px;align-items:center;margin-bottom:10px}.comic .ch b{font-size:18px}
+.comic .ch span{background:var(--text);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px}
+.comic img.cimg2{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
+.comic .cells{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.comic .cell{position:relative;border:2px solid var(--text);border-radius:8px;padding:10px 10px 10px 92px;min-height:104px;background:#fafcff}
+.comic .cell .n{position:absolute;left:8px;top:6px;font-size:11px;font-weight:700;color:var(--muted)}
+.comic .cell img{position:absolute;left:10px;bottom:8px;width:72px;height:72px}
+.comic .cell p{margin:0;background:#fff;border:1.5px solid var(--text);border-radius:14px;padding:8px 10px;font-size:14.5px;line-height:1.55;position:relative}
+.comic .cell p::before{content:'';position:absolute;left:-9px;top:16px;border:8px solid transparent;border-right-color:var(--text);border-left:0}
+.comic .caps{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.comic .caps li b{color:var(--muted);margin-right:4px}
+.breakbox{max-width:1080px;margin:10px auto 0;padding:0 20px}
+.breakbox figure{margin:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+.breakbox img{display:block;width:100%;height:auto}
+.breakbox .bph{display:flex;gap:14px;align-items:flex-end;justify-content:center;padding:18px 10px 8px;background:repeating-linear-gradient(45deg,#fbf7f0 0 12px,#fff 12px 24px)}
+.breakbox .bph img{width:96px;height:96px}
+.breakbox figcaption{padding:10px 16px;font-size:15px}
+.breakbox figcaption b{color:var(--accent);margin-right:6px}
+.oneline{margin:14px 0 6px;padding:10px 14px;border-radius:10px;background:var(--gfp-soft);border-left:6px solid var(--gfp);font-size:15px}
+.oneline b{color:var(--gfp);margin-right:6px}
+details.vecd{margin:14px 0}details.vecd>summary{cursor:pointer;font-weight:700;color:var(--info)}
+@media (max-width:620px){.comic .cells,.comic .caps{grid-template-columns:1fr}}
+.cover .ctext{min-width:0}.cover>*{min-width:0}
+@media (max-width:620px){.snote .svgwrap svg{min-width:0}.snote .svgwrap::after{display:none}.cover .ctext h1{font-size:22px}}
+.comic img.cimg2{max-width:860px;margin:0 auto}.breakbox img{max-height:560px;object-fit:cover}

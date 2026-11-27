@@ -8,6 +8,7 @@ import importlib.util, json, re, os, sys, html, glob, subprocess, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'content'))
 from common import REFS, AUTHOR, SITE, SERIES, CHAPTERS, PEOPLE, LOGO, TEAMS, CAST_ORDER, SEE  # noqa
+from visuals import NOTE, COMIC, BREAK  # noqa
 
 TODAY = '2026-11-27'
 PXFIX = open(os.path.join(ROOT, 'tools', 'pxfix.html'), encoding='utf-8').read().strip()
@@ -218,7 +219,7 @@ def chapter(ch, prevc, nextc):
     cc = ['doc', 'fly', 'robo', ch['star'][0]]
     cm = ['front', 'magnify', 'smile', ch['star'][1]]
     chars = ''.join(img(w, m, cls='', extra=(' class="flipx"' if False else '')) for w, m in zip(cc, cm))
-    o.append(cover_html('cover_%02d' % n, ch['title'], '%s · %02d장' % (ch['pillar_name'], n), ch['sub'], '%s 표지 — 심판 박사, 조장 초파리와 주판봇, %s' % (ch['title'], PEOPLE[ch['star'][0]][0]), chars=list(zip(cc, cm))))
+    o.append(cover_html('cover_%02d' % n, ch['title'], '%s · %02d장' % (ch['pillar_name'], n), ch['sub'], '%s 표지 — 심판 박사, 조장 초파리와 주판봇, %s' % (ch['title'], PEOPLE[ch['star'][0]][0]), chars=list(zip(cc, cm)), note=NOTE.get(n)))
     # 히어로
     kp = ''.join('<div class="kpi %s"><b>%s</b><span>%s</span></div>' % (c, esc(v), rich(t)) for c, v, t in ch['kpis'])
     o.append(f'''<header class="hero"><div class="wrap">
@@ -275,6 +276,8 @@ def chapter(ch, prevc, nextc):
                  + h + '<div class="wrap"></details></div>')
             h = h.replace('<div class="wrap"></details></div>', '</details></div>').replace('</summary></div>', '</summary>', 1)
         o.append(h)
+        if i == 1 and len(stg) > 1:
+            o.append(break_html(ch['no']))
     # AI 판단 코너
     a = ch['ai']
     o.append(f'''<section class="level" id="ai"><div class="wrap"><div class="aic"><h3>AI 판단 코너 — AI가 낸 답, 그대로 믿어도 될까?</h3>
@@ -351,11 +354,39 @@ def groups_html():
 SCENE_TAG = {'team': ('조별발표', 'g'), 'solo': ('개인발표', 'b'), 'consult': ('상담', 'm'), 'debate': ('토론', 'a'), 'role': ('역할극', 'r'), 'quiz': ('쪽지시험', 'k')}
 
 
+def comic_html(n):
+    c = COMIC.get(n)
+    if not c:
+        return ''
+    title, cells = c
+    fp = os.path.join(ROOT, 'img', 'comic', 'comic_%02d.webp' % n)
+    if os.path.exists(fp):
+        caps = ''.join('<li><b>%d컷</b>%s: %s</li>' % (i + 1, esc(PEOPLE[w][0]), esc(t)) for i, (w, m, t, pr) in enumerate(cells))
+        body = '<img class="cimg2" loading="lazy" src="img/comic/comic_%02d.webp" width="1600" height="1200" alt="4컷 만화 「%s」"><ol class="caps">%s</ol>' % (n, esc(title), caps)
+    else:
+        body = '<div class="cells">%s</div>' % ''.join('<div class="cell"><span class="n">%d컷 · %s</span>%s<p>%s</p></div>' % (
+            i + 1, esc(PEOPLE[w][0]), img(w, m, cls=''), esc(t)) for i, (w, m, t, pr) in enumerate(cells))
+    return '<div class="comic"><div class="ch"><span>4컷 만화</span><b>%s</b></div>%s</div>' % (esc(title), body)
+
+
+def break_html(n):
+    b = BREAK.get(n)
+    if not b:
+        return ''
+    cap, pr = b
+    fp = os.path.join(ROOT, 'img', 'break', 'break_%02d.webp' % n)
+    if os.path.exists(fp):
+        pic = '<img loading="lazy" src="img/break/break_%02d.webp" width="1200" height="800" alt="쉬어 가기 그림: %s">' % (n, esc(cap))
+    else:
+        pic = '<div class="bph">%s%s</div>' % (img('asst', 'tea', cls=''), img('fly', 'e16', cls=''))
+    return '<div class="breakbox"><figure>%s<figcaption><b>잠깐 쉬어 가기</b>%s 2단계로 가기 전에 한 번 숨을 돌려요.</figcaption></figure></div>' % (pic, esc(cap))
+
+
 def scenes_html(ch):
     sc = ch.get('scenes', [])
     if not sc:
         return ''
-    o = ['<section class="level" id="scene"><div class="wrap"><h2>오늘의 장면 — 발표·상담으로 먼저 만나기</h2>']
+    o = ['<section class="level" id="scene"><div class="wrap"><h2>오늘의 장면 — 발표·상담으로 먼저 만나기</h2>' + comic_html(ch['no'])]
     for s in sc:
         tag, col = SCENE_TAG[s['kind']]
         o.append('<div class="scene-card %s"><div class="sc-head"><span class="sc-tag">%s</span><b>%s</b></div>' % (col, tag, esc(s['title'])))
@@ -409,7 +440,16 @@ def flow_html(ch, prevc, nextc):
             '<figcaption>%s</figcaption></figure>') % (esc(ch['title'].split(' — ')[0]), arrow.join([pv] + items + [nx]), rich(ch['stages'][-1]['interp'] if not (ch['no'], len(ch['stages'])) in DEEP else ch['stages'][0]['interp']))
 
 
-def cover_html(key, title, label, subt, alt, up='', chars=None):
+def note_html(note):
+    if not note:
+        return ''
+    h, items, g, k = note
+    li = ''.join('<li>%s</li>' % esc(x) for x in items)
+    return ('<div class="snote"><span class="sh">%s</span><ul>%s</ul><div class="sg" data-w="notegraph" data-o="%s"></div><div class="sk">✔ %s</div></div>') % (
+        esc(h), li, esc(json.dumps({'k': g})), esc(k))
+
+
+def cover_html(key, title, label, subt, alt, up='', chars=None, note=None):
     fp = os.path.join(ROOT, 'img', 'cover', key + '.webp')
     if os.path.exists(fp):
         try:
@@ -418,12 +458,12 @@ def cover_html(key, title, label, subt, alt, up='', chars=None):
         except Exception:
             cw, chh = 1920, 1080
         return (f'<div class="cover has-img" id="top"><img class="cimg" src="{up}img/cover/{key}.webp" width="{cw}" height="{chh}" alt="{esc(alt)}">'
-                f'<div class="ctext"><span class="no">{esc(label)}</span><h1>{esc(title)}</h1><p>{esc(subt)}</p></div></div>')
+                f'<div class="ctext"><span class="no">{esc(label)}</span><h1>{esc(title)}</h1><p>{esc(subt)}</p>{note_html(note)}</div></div>')
     cc = ''.join(img(w, m, cls='') for w, m in (chars or [('doc', 'front'), ('fly', 'magnify'), ('robo', 'smile'), ('asst', 'smile')]))
     seed = sum(map(ord, key)) % 97 + 3
     return (f'<div class="cover" id="top" role="img" aria-label="{esc(alt)}"><canvas class="bgpx" data-seed="{seed}" data-motif="{seed % 4}" aria-hidden="true"></canvas>'
             f'<span class="badge">표지 그림 준비 중</span><div class="cchars">{cc}</div>'
-            f'<div class="ctext"><span class="no">{esc(label)}</span><h1>{esc(title)}</h1><p>{esc(subt)}</p></div></div>')
+            f'<div class="ctext"><span class="no">{esc(label)}</span><h1>{esc(title)}</h1><p>{esc(subt)}</p>{note_html(note)}</div></div>')
 
 
 def nick_html(n):
@@ -458,7 +498,7 @@ def stage_html(ch, i, st):
         o.append('</div>')
     if st.get('vec'):
         v = st['vec']
-        o.append('<div class="vecbox"><h3>데이터·코드 첫걸음 — %s</h3>%s<div class="tryit">%s</div><p class="note">%s</p></div>' % (
+        o.append('<details class="vecd"><summary>데이터·코드 첫걸음 — %s (펼치기)</summary><div class="vecbox">%s<div class="tryit">%s</div><p class="note">%s</p></div></details>' % (
             esc(v['title']), ''.join('<p>%s</p>' % rich(x) for x in v['body']), ''.join('<p>%s</p>' % rich(x) for x in v['try']), rich(v.get('note', '데이터나 코드를 처음 본다면 이 상자는 천천히 읽어도, 건너뛰어도 괜찮아요.'))))
     p = st['pair']
     scn = 'img/scene/scene_%02d_lv%d.webp' % (ch['no'], i)
@@ -490,6 +530,7 @@ def stage_html(ch, i, st):
         o.append('<details class="code"><summary>파이썬 코드로 보면 (몰라도 됩니다)</summary><p class="note">위 실험을 컴퓨터로 할 때 쓰는 코드 몇 줄이에요. 한 줄마다 뜻을 붙였어요. 읽지 않아도 본문을 따라오는 데 문제없어요.</p><p class="note"><b>직접 해 보려면</b> — 설치 없이 브라우저에서 파이썬을 돌리는 구글 Colab(colab.research.google.com)에서 새 노트를 열고, 맨 위에 <code>import numpy as np</code>와 <code>import pandas as pd</code>를 먼저 적은 뒤 아래 줄을 차례로 실행하세요. 결과가 페이지의 숫자와 같은지 비교하는 것이 가장 좋은 연습이에요. 이 시리즈의 모든 숫자 자료(CSV)와 한 번에 돌려 보는 실습 파일은 저장소의 <code>data/</code>·<code>code/cost_lab_practice.py</code>에 있어요.</p><dl class="codemap">%s</dl></details>' % dl)
     if st.get('expert'):
         o.append('<details><summary>더 알고 싶은 분께 — 정확한 정의 (몰라도 됩니다)</summary>%s</details>' % rich(st['expert']))
+    o.append('<div class="oneline"><b>여기까지 한 줄 요약</b>%s</div>' % esc(st['kg']['def']))
     o.append('<div class="quiz" data-quiz="q%d"></div>' % i)
     o.append('</div></section>')
     return ''.join(o)

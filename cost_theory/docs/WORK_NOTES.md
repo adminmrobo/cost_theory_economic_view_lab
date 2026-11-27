@@ -48,6 +48,7 @@
 
 ## 5. 남은 일
 
-- 표지 10장·장면 8장: `docs/IMG_prompts.md`대로 받아 `img/cover/`, `img/scene/`에 넣고 다시 빌드.
+- 2026-11-27 2차: 텍스트·그래프가 많아 답답하다는 의견으로 ① 표지에 써머리 노트 카드(장마다 핵심 4줄 + 정확한 그래프, 그림 속 글자 대신 HTML·SVG) ② 장마다 4컷 만화(장면 시작)와 쉬어 가기 그림(1·2단계 사이) ③ 「데이터·코드 첫걸음」 접기, 단계마다 「여기까지 한 줄 요약」을 더했어요. 만화 말풍선은 비워 그리고 대사는 HTML로 얹어요.
+- 그림 26장(표지 10 · 만화 8 · 쉬어 가기 8): `docs/genspark/GENSPARK_REQUESTS.md`대로 Genspark에서 받아 `python3 tools/import_images.py <폴더>` → `tools/make_og.py` → `tools/build.py` → `tools/check.py`.
 - 외국어판이 필요하면 ahnboat-lab-translate 스킬로.
 - 실제 기업 자료로 바꾸고 싶다면 05장의 「매출원가 = 변동비」 가정 대신 계정별 행태 분류를 넣는 것을 권해요.

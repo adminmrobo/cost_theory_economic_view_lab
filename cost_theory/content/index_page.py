@@ -20,7 +20,7 @@ def build(B, chs):
     o = [B.head(B.SERIES + ' · 오리엔테이션', '경제학·데이터·코드를 처음 배우는 분을 위한 비용 이론 %d장 + 실전 연습장. 카페 코이와 교안 6대 업종 사례로 경제학의 비용과 관리회계(고정비·변동비·공헌이익)를 잇는 연구실 해설 시리즈.' % n)]
     o.append('<nav class="top" aria-label="목차"><a class="logo" href="index.html">%s</a><a href="#three">3줄 요약</a><a href="#cast">두 조</a><a href="#pillars">네 기둥</a><a href="#bridge">두 사전</a><a href="#terms">용어</a><a href="#toc">목차</a><a href="#how">수업 방식</a><a href="exercise/index.html">연습 문제</a><a href="practice/index.html">실전 연습장</a></nav><div id="prog"></div>' % B.LOGO)
     o.append(B.cover_html('cover_00', '비용 이론 : 이론에서 실무까지', '오리엔테이션 · 00', '카페 코이와 6대 업종으로 보는 경제학의 비용 — %d장 + 실전 연습장' % n, '비용 이론 연구실 표지 — 카페 코이 앞의 두 조와 심판 박사',
-                          chars=[('doc', 'front'), ('robo', 'happy'), ('fly', 'point'), ('asst', 'smile')]))
+                          chars=[('doc', 'front'), ('robo', 'happy'), ('fly', 'point'), ('asst', 'smile')], note=B.NOTE[0]))
     o.append(f'''<header class="hero"><div class="wrap"><div class="kicker">연구실 해설 시리즈 · 경제학 × 관리회계 · 경제학·데이터·코드 입문자용</div><h1>{esc(B.SERIES)}</h1>
 <p class="q">핵심 질문 — 장부의 비용과 경제학의 비용은 무엇이 같고 무엇이 다르며, 그 차이가 가게와 회사의 결정을 어떻게 바꿀까?</p>
 <p>{B.rich('비용은 「장부에 적힌 돈」만이 아니에요. 경제학은 포기한 것의 값([[기회비용]])까지 세고, 판매량에 따라 [[고정비]]와 [[변동비]]로 나눠 곡선으로 그려요. 이 시리즈는 회계 사례(교안 두 덱)를 경제학의 비용 이야기로 다시 풀어, 동네 카페 「카페 코이」와 6대 업종(제조·서비스·유통·요식·베이커리·IT)의 비용 구조, 그리고 인건비·자동화 미래 시나리오까지 {n}개 장으로 따라가요.')}</p>

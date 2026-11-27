@@ -25,8 +25,9 @@
 - `assets/` — 공용 스타일·캐릭터·퀴즈·대결(`lab.css`, `lab.js`, `sprites.js`), 그림 실험 17개(`src/c1~c3.js` → `widgets.js`), 실전 연습장(`practice.js`), 지식 색인·꾸러미(`js/kgx.js`)
 - `data/` — 카페 코이 비용표, 6대 업종, 전력비 두 가지 (CSV) · `code/cost_lab_practice.py` — Colab에 붙여 페이지 숫자를 다시 계산하는 실습 파일
 - `source/` — 원자료 PDF 두 개(교안 ①·②), `img/source/` — 원자료 노트 「Concept of Cost」와 본문에서 쓴 교안 쪽 그림
-- `img/og/` — 공유 미리보기(임시 그림, 표지를 받으면 `tools/make_og.py`가 표지에서 다시 자름) · `img/cover/`, `img/scene/` — 받은 그림을 넣는 곳
-- `docs/IMG_prompts.md` — 표지 10장·장면 8장 생성 지시문(16비트 RPG 픽셀아트, 흰 배경) · `docs/WORK_NOTES.md` — 독자 진단, 원자료 바로잡기, 검산, 교수법 자가 채점(21/21) · `docs/TEACHER_GUIDE.md` — 강의자용 진행 가이드 · `docs/PERSONA_REVIEW.md` — 페르소나 검사와 반영 내역
+- 표지마다 **써머리 노트 카드**(핵심 4줄 + 정확한 비용 그래프, HTML·SVG), 장마다 **4컷 만화**(장면 시작)와 **쉬어 가기 그림**(1·2단계 사이). 그림이 오기 전에는 캐릭터 그림으로 만든 대체판이 자리를 채워요.
+- `img/og/` — 공유 미리보기 · `img/cover/`, `img/comic/`, `img/break/` — Genspark 그림을 넣는 곳 (`tools/import_images.py <폴더>`로 변환·반영)
+- `docs/genspark/` — Genspark 요청 꾸러미(`GENSPARK_REQUESTS.md`: 요청 7개·그림 26장, `characters/`: 캐릭터 참고 그림, `genspark_pack.zip`: 둘을 묶은 파일, `tools/make_genspark_pack.py`로 다시 만듦) · `docs/WORK_NOTES.md` — 독자 진단, 원자료 바로잡기, 검산, 교수법 자가 채점(21/21) · `docs/TEACHER_GUIDE.md` — 강의자용 진행 가이드 · `docs/PERSONA_REVIEW.md` — 페르소나 검사와 반영 내역
 - 검사 도구: `tools/check.py`(390·1280px 화면), `tools/test_duels.py`, `tools/test_practice.py`(계산 검산 + 미션), `tools/test_exercise.py`, `tools/facts.py`(사실 카드 검산)
 
 ## 원자료와 다른 곳

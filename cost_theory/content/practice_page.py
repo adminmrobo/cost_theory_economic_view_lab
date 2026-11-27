@@ -8,7 +8,7 @@ def build(B, chs):
     o = [B.head('마지막 장 · 실전 연습장 — ' + B.SERIES, '카페 코이 운영실, 공장 자동화 결정 본부, 미래 시나리오 본부를 운영하며 비용 이론을 써 보는 시뮬레이터.', depth=1, og='../img/og/og_practice.webp')]
     o.append('<nav class="top" aria-label="실전 연습장 목차"><a class="logo" href="../index.html">%s</a><a href="#sim">사업장</a><a href="#wrap">마무리</a><a href="../%s.html">%02d장</a></nav><div id="prog"></div>' % (B.LOGO, last['slug'], last['no']))
     o.append(B.cover_html('cover_practice', '비용 사업장 시뮬레이터', '마지막 장 · 실전 연습장', '카페 코이 운영실 · 공장 자동화 결정 본부 · 미래 시나리오 본부', '실전 연습장 표지 — 세 사업장 앞의 심판 박사와 두 조', up='../',
-                          chars=[('doc', 'front'), ('sia', 'smile'), ('moa', 'smile'), ('x3', 'e13')]))
+                          chars=[('doc', 'front'), ('sia', 'smile'), ('moa', 'smile'), ('x3', 'e13')], note=B.NOTE['practice']))
     o.append('<header class="hero"><div class="wrap"><div class="kicker">마지막 장 · 실전 연습장</div><h1>비용 사업장 시뮬레이터</h1>'
              '<p class="q">핵심 질문 — 배운 개념으로 가상 사업장의 결정을 내리면, 숫자가 어떻게 달라질까?</p>'
              '<p>사업장 세 곳을 탭으로 골라 운영해 보세요. 초록 상자는 시장 환경(내가 못 바꾸는 조건), 파란 상자는 내 결정이에요. 성적표·그래프·캐릭터 대사가 바로 바뀌고, 미션 3개는 직접 조작한 뒤에 자동으로 판정돼요. 주소 끝에 #cafe, #auto, #future를 붙이면 그 사업장이 바로 열려요.</p>'
