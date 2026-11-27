@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마지막 장 · 실전 연습장 — 비용 이론 : 이론에서 실무까지</title>
+<meta name="description" content="카페 코이 운영실, 공장 자동화 결정 본부, 미래 시나리오 본부를 운영하며 비용 이론을 써 보는 시뮬레이터.">
+<meta property="og:title" content="마지막 장 · 실전 연습장 — 비용 이론 : 이론에서 실무까지">
+<meta property="og:description" content="카페 코이 운영실, 공장 자동화 결정 본부, 미래 시나리오 본부를 운영하며 비용 이론을 써 보는 시뮬레이터.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="../img/og/og_practice.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lab.css">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+</head><body>
+<nav class="top" aria-label="실전 연습장 목차"><a class="logo" href="../index.html">비용 이론 연구실</a><a href="#sim">사업장</a><a href="#wrap">마무리</a><a href="../08_long_run_cost.html">08장</a></nav><div id="prog"></div>
+<div class="cover" id="top" role="img" aria-label="실전 연습장 표지 — 세 사업장 앞의 심판 박사와 두 조"><canvas class="bgpx" data-seed="29" data-motif="1" aria-hidden="true"></canvas><span class="badge">표지 그림 준비 중</span><div class="cchars"><img class="" data-who="doc" data-mood="front" alt="" aria-hidden="true"><img class="" data-who="sia" data-mood="smile" alt="" aria-hidden="true"><img class="" data-who="moa" data-mood="smile" alt="" aria-hidden="true"><img class="" data-who="x3" data-mood="e13" alt="" aria-hidden="true"></div><div class="ctext"><span class="no">마지막 장 · 실전 연습장</span><h1>비용 사업장 시뮬레이터</h1><p>카페 코이 운영실 · 공장 자동화 결정 본부 · 미래 시나리오 본부</p></div></div>
+<header class="hero"><div class="wrap"><div class="kicker">마지막 장 · 실전 연습장</div><h1>비용 사업장 시뮬레이터</h1><p class="q">핵심 질문 — 배운 개념으로 가상 사업장의 결정을 내리면, 숫자가 어떻게 달라질까?</p><p>사업장 세 곳을 탭으로 골라 운영해 보세요. 초록 상자는 시장 환경(내가 못 바꾸는 조건), 파란 상자는 내 결정이에요. 성적표·그래프·캐릭터 대사가 바로 바뀌고, 미션 3개는 직접 조작한 뒤에 자동으로 판정돼요. 주소 끝에 #cafe, #auto, #future를 붙이면 그 사업장이 바로 열려요.</p><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">박사</b><p>마지막 장은 실습입니다. 정답은 계산이 판정해요. 사업장마다 미션 세 개, 모두 아홉 개!</p></div></div><div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="cheer" alt="" aria-hidden="true"><div><b class="name">인턴 모아</b><p>1조, 2조 모두 같이 운영해 봐요!</p></div></div></div></header>
+<section class="level" style="padding-top:24px"><div class="wrap" id="sim"></div></section>
+<section class="level" id="wrap"><div class="wrap"><h2>마무리 — 세 사업장이 함께 묻는 질문</h2>
+<p>세 사업장은 모두 「이 결정에 들어가는 비용은 무엇이고, 무엇은 들어가지 않는가?」를 물어요. 카페 운영실에서는 임차료(고정비)가 「몇 잔 팔까」에 들어가지 않고 「문을 열까」의 기준도 평균총비용이 아니라 평균변동비였어요. 자동화 본부에서는 사람(변동비)을 기계(고정비)로 바꾸는 이동이 절감률과 경기에 따라 날개도 추도 됐어요. 미래 본부에서는 같은 임금 상승이 업종의 비용 구조에 따라 다르게 아팠어요. 결과 숫자를 믿기 전에 「무엇을 비용으로 셌나, 어떤 가정을 놓았나」를 먼저 확인하는 것 — 이것이 이 연구실이 말하는 「AI 결과를 판단하는 힘」이에요.</p>
+<div class="lim"><b>모형의 한계</b> — 사업장의 숫자(카페 코이 비용 곡선, 제조업 가정 A/B, 시나리오 상승률·절감률, 감가상각, 할인율)는 모두 교육용 예시값이거나 교안의 강의용 가정이에요. 실제 결정에는 수요 변화, 세금, 이자, 숙련 인력, 계약 조건처럼 훨씬 많은 조건이 붙어요. 외국인 노동의 효과처럼 실증 연구가 엇갈리는 주제는 이 모형이 답하지 않아요. 이 페이지의 결과는 경영·투자 권고가 아닙니다.</div>
+</div></section>
+<footer><div class="wrap">
+<div class="nextprev"><a href="../08_long_run_cost.html">← 08 장기 비용 — 모든 것을 다시 고를 수 있다면, 그리고 이미 쓴 돈</a><a href="../index.html">오리엔테이션으로 →</a></div>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표</p>
+<p class="note">이 시리즈의 숫자는 교육용 예시값이며 경영·투자·회계 자문이 아닙니다. 시리즈 「비용 이론 : 이론에서 실무까지」 · 캐릭터 그림은 연구실 캐릭터 팩(adminmrobo/fruitfly-lab-expressions)을 쓰며 허락 없이 다시 쓸 수 없습니다.</p>
+</div></footer>
+<script src="../assets/sprites.js"></script><script src="../assets/widgets.js"></script><script src="../assets/lab.js"></script><script src="../assets/practice.js"></script></body></html>
