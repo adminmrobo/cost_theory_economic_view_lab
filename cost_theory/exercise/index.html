@@ -1,5 +1,42 @@
 <!DOCTYPE html><html lang="ko"><head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ko", "auto": true, "key": "cost_theory_economic_vie_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>연습 문제 — 비용 이론 : 이론에서 실무까지</title>
 <meta name="description" content="장마다 계산 문제 2개. 숫자를 직접 입력해 채점하고, 단계별 풀이와 흔한 실수를 확인해요.">
@@ -11,6 +48,16 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/lab.css">
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<!-- lab-kg:head -->
+<meta name="citation_title" content="연습 문제 — 비용 이론 : 이론에서 실무까지">
+<meta name="dc.title" content="연습 문제 — 비용 이론 : 이론에서 실무까지">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="안상선">
+<meta name="dcterms.isPartOf" content="비용 이론 연구실">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html">
 </head><body>
 <nav class="top" aria-label="연습 문제 목차"><a class="logo" href="../index.html">비용 이론 연구실</a><a href="#ex01">01</a><a href="#ex02">02</a><a href="#ex03">03</a><a href="#ex04">04</a><a href="#ex05">05</a><a href="#ex06">06</a><a href="#ex07">07</a><a href="#ex08">08</a><a href="#score">점수</a></nav><div id="prog"></div>
 <header class="hero"><div class="wrap"><div class="kicker">연습 · 계산 문제 16개</div><h1>연습 문제 — 직접 계산해 보기</h1><p class="q">핵심 질문 — 고르기가 아니라 숫자를 직접 내면, 어디서 막히는지 보일까?</p><p>장마다 계산 문제 2개예요. 상자에 숫자를 넣고 「채점」을 누르면 바로 맞는지 알려 주고, 단계별 풀이와 초파리의 흔한 실수, 업무에서 쓰는 곳을 보여 줘요. 문제의 숫자는 모두 설명용 예시값이에요. 점수는 이 화면에만 보이고 어디에도 저장하지 않아요.</p><div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">박사</b><p>계산기를 써도 괜찮아요. 중요한 건 「왜 그 식인가」예요. 틀리면 풀이를 펼쳐 한 줄씩 비교해 보세요.</p></div></div><div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="smile" alt="" aria-hidden="true"><div><b class="name">조수 하루</b><p>저는 3장 2번에서 두 값을 그냥 평균 냈다가 틀렸어요. 여러분은 어떨까요?</p></div></div></div></header>
@@ -49,10 +96,29 @@
 <p class="note exsc" data-ch="08">이 장 점수: 아직 채점 전 · <a href="../08_long_run_cost.html">08장 다시 보기</a></p></div>
 </div></section>
 <section class="level" id="score"><div class="wrap"><h2>전체 점수</h2><p id="extotal" class="insight" aria-live="polite">아직 채점한 문제가 없어요.</p><p class="note">장 점수가 70% 아래면 그 장의 「한눈에 보는 정리」와 수식 상자를 다시 보는 것을 권해요. 다시 풀어도 괜찮아요. 점수는 저장되지 않아요.</p></div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version":"1.0","page":"cost_theory__exercise__index","nodes":[{"id":"lab:concept/mean","type":"Concept","label":{"ko":"평균","en":"mean"},"page":"cost_theory__exercise__index","anchor":"#prog","level":2,"status":"known","confidence":"medium","coverage":"explained","domain":["stats","dl","fin"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}},{"id":"lab:concept/break-even-point","type":"Concept","label":{"ko":"손익분기점","en":"Break-even point"},"page":"cost_theory__exercise__index","anchor":"#ex04","level":2,"status":"known","confidence":"medium","coverage":"mentioned","domain":["ml","acct","biz"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"평균총비용의 최저점. 이윤 0."}},{"id":"lab:concept/marginal-cost","type":"Concept","label":{"ko":"한계 비용","en":"marginal cost"},"page":"cost_theory__exercise__index","anchor":"#ex03","level":2,"status":"known","confidence":"medium","coverage":"mentioned","domain":["econ","acct","math"],"match":[],"auto":"autokg-2026-11-24","definition":{"ko":"강도 1 MPa를 더 올릴 때 추가로 드는 돈(강의: 약 1,450원/t)."}},{"id":"lab:topic/central-tendency","type":"Topic","label":{"ko":"대표값","en":"Measures of central tendency"},"page":"cost_theory__exercise__index","anchor":"#kg","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["stats"],"match":[]},{"id":"lab:topic/break-even","type":"Topic","label":{"ko":"손익분기","en":"Break-even analysis"},"page":"cost_theory__exercise__index","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["acct"],"match":[]},{"id":"lab:topic/cost-curves","type":"Topic","label":{"ko":"비용곡선","en":"Cost curves"},"page":"cost_theory__exercise__index","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["econ"],"match":[]}],"edges":[{"s":"lab:concept/mean","p":"lab:broader","o":"lab:topic/central-tendency","anchor":"#prog","confidence":"medium"},{"s":"lab:concept/break-even-point","p":"lab:broader","o":"lab:topic/break-even","anchor":"#ex04","confidence":"medium"},{"s":"lab:concept/marginal-cost","p":"lab:broader","o":"lab:topic/cost-curves","anchor":"#ex03","confidence":"medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"연습 문제 — 비용 이론 : 이론에서 실무까지","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"비용 이론 연구실","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/break-even-point"},{"@id":"lab:concept/marginal-cost"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"cost_theory__exercise__index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/break-even-point","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손익분기점","@language":"ko"},{"@value":"Break-even point","@language":"en"}],"skos:definition":[{"@value":"평균총비용의 최저점. 이윤 0.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"cost_theory__exercise__index","lab:anchor":"#ex04","lab:broader":[{"@id":"lab:topic/break-even"}],"skos:broader":[{"@id":"lab:topic/break-even"}]},{"@id":"lab:concept/marginal-cost","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"한계 비용","@language":"ko"},{"@value":"marginal cost","@language":"en"}],"skos:definition":[{"@value":"강도 1 MPa를 더 올릴 때 추가로 드는 돈(강의: 약 1,450원/t).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"cost_theory__exercise__index","lab:anchor":"#ex03","lab:broader":[{"@id":"lab:topic/cost-curves"}],"skos:broader":[{"@id":"lab:topic/cost-curves"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"cost_theory__exercise__index","lab:anchor":"#kg"},{"@id":"lab:topic/break-even","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손익분기","@language":"ko"},{"@value":"Break-even analysis","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"cost_theory__exercise__index","lab:anchor":"#kg"},{"@id":"lab:topic/cost-curves","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"비용곡선","@language":"ko"},{"@value":"Cost curves","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"cost_theory__exercise__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title":"연습 문제 — 비용 이론 : 이론에서 실무까지","number":"01","series":"비용 이론 연구실","date":"2026-11-29","version":"1.1","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:concept/mean","lab:concept/break-even-point","lab:concept/marginal-cost"],"basedOn":[],"educationalLevel":"입문~중급","license":"","url":"https://adminmrobo.github.io/cost_theory_economic_view_lab/cost_theory/exercise/index.html","registry":"KG_00_registry 0.3","seeAlso":"","suggestedCitation":"안상선 (2026). 연습 문제 — 비용 이론 : 이론에서 실무까지. 비용 이론 연구실, v1.1."}</script>
+<!-- /lab-kg:body -->
 <footer><div class="wrap">
 <div class="nextprev"><a href="../index.html">← 오리엔테이션으로</a><a href="../practice/index.html">마지막 장 · 실전 연습장 →</a></div>
 <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표</p>
 <p class="note">이 시리즈의 숫자는 교육용 예시값이며 경영·투자·회계 자문이 아닙니다. 시리즈 「비용 이론 : 이론에서 실무까지」 · 캐릭터 그림은 연구실 캐릭터 팩(adminmrobo/fruitfly-lab-expressions)을 쓰며 허락 없이 다시 쓸 수 없습니다.</p>
 </div></footer>
 <script>window.EXANS={"p01_1": 30, "p01_2": 16.5, "p02_1": 421600, "p02_2": 160, "p03_1": 3500, "p03_2": 3980, "p04_1": 100, "p04_2": 40, "p05_1": 160, "p05_2": 50, "p06_1": -20, "p06_2": 3, "p07_1": 16, "p07_2": 20, "p08_1": 7.908, "p08_2": 0};</script>
-<script src="../assets/sprites.js"></script><script src="../assets/lab.js"></script><script src="../assets/exercise.js"></script></body></html>
+<script src="../assets/sprites.js"></script><script src="../assets/lab.js"></script><script src="../assets/exercise.js"></script><!-- lab-kg:script -->
+<script src="../../kg/kgx.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
